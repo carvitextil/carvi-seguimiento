@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { supabase, isSupabaseConfigured } from "./supabase";
 import { Search, Package, CalendarDays, Factory, Plus, ArrowLeft, Check, Clock3, Scissors, Truck, ClipboardCheck, ChevronRight, Sparkles, MapPin, Phone, Instagram, Clock, MessageCircle, Eye, EyeOff, LogOut, User, Lock, Users, Pencil, Trash2, Share2, Copy, X } from "lucide-react";
-const carviLogoUrl = "logo.png";
+const carviLogoUrl = "/logo.png";
 
 
 
@@ -94,7 +94,6 @@ async function callApi(action: string, args: any): Promise<any> {
   const readLocal = () => { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch { return []; } };
   const writeLocal = (arr: any[]) => { try { localStorage.setItem(key, JSON.stringify(arr)); } catch {} };
   const toRecords = (arr: any[]) => ({ records: arr.map((v: any, i: number) => ({ id: v.__id || String(i), value: v })) });
-  // Si Supabase esta configurado, usarlo como fuente de verdad
   if (isSupabaseConfigured && supabase) {
     try {
       const collection = args?.collection || "pedidos";
@@ -120,12 +119,8 @@ async function callApi(action: string, args: any): Promise<any> {
         return { ok: true };
       }
       return {};
-    } catch (e) {
-      // Fallback silencioso a localStorage si Supabase falla (sin internet, sin llave, tabla sin permiso)
-      console.warn("Supabase fallo, usando datos locales", e);
-    }
+    } catch (e) { console.warn("Supabase fallo, usando datos locales", e); }
   }
-  // Fallback local
   if (action === "records.list") return toRecords(readLocal());
   if (action === "records.create") {
     const arr = readLocal(); const v = { ...args.value, __id: args.idempotency_key || (Date.now() + "-" + Math.random()) };

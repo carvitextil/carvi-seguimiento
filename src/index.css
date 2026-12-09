@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Baloo+2:wght@700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --navy:#2B1A5E;
+  --navy-2:#3B2580;
+  --amber:#00B4D8;
+  --amber-soft:#E6F8FD;
+  --paper:#F6F7FB;
+  --surface:#FFFFFF;
+  --ink:#111111;
+  --muted:#4B5563;
+  --line:#E4E7F0;
+  --blue:#00B4D8;
+  --green:#15803D;
+  --gray:#667085;
+}
+*{box-sizing:border-box}
+html{scrollbar-color:#b9b3d6 transparent}
+html,body,#root{height:auto;min-height:100dvh;overflow-y:auto;overflow-x:clip;overscroll-behavior:auto;-webkit-overflow-scrolling:touch;touch-action:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+img{max-width:100%}
+.font-display{font-family:'Fraunces',Georgia,serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+input,select,textarea{outline:none}
+input:focus,select:focus,textarea:focus{border-color:#00B4D8!important;box-shadow:0 0 0 3px rgba(0,180,216,.18)}
+/* Desplegables nativos: siempre clicables en móvil, sin capas encima. */
+.native-select,.native-date{min-height:48px;background:#fff;border:1px solid var(--line);border-radius:0.75rem;width:100%;touch-action:manipulation;position:relative;z-index:1}
+.native-select{appearance:auto;-webkit-appearance:menulist;appearance:menulist;padding:0.875rem 2.25rem 0.875rem 0.75rem;cursor:pointer}
+.native-date{appearance:auto;-webkit-appearance:auto;padding:0.875rem 0.75rem;cursor:pointer}
+.native-select::-ms-expand{display:block}
+.form-scroll{max-height:calc(100dvh - var(--safe-area-inset-top) - 1rem);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
